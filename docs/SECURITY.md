@@ -2,25 +2,7 @@
 
 ## Threat model
 
-`io.github.trysac:llm-judge-calibration` is a pure library without I/O. The main risks are:
-
-- **Supply chain**: a compromised dependency, Gradle plugin or CI action. Mitigation: standard
-  library only, every plugin and dependency pinned to an exact version in `build.gradle.kts`,
-  every resolved configuration locked in `gradle.lockfile`, the Gradle distribution pinned by its
-  SHA-256, OSV-Scanner over the locked library dependencies and over the whole lockfile in the
-  gates, Dependabot weekly updates, actions pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: command injection, unsafe deserialization, disabled TLS verification.
-  Mitigation: detekt and the Kotlin compiler with warnings as errors, and the factory's Semgrep
-  rules (`.semgrep/factory-rules.yml`, `nosemgrep` ignored); fix the code instead of silencing it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and throw
-  explicit, documented exceptions; never deserialize untrusted bytes with `ObjectInputStream`;
-  never start a shell with untrusted data.
-
-## Publishing
-
-Releases are git tags; publishing to Maven Central needs a namespace account and a signing key,
-which are never stored in the repository.
-
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+- Defended: Malformed CSV input is caught by custom parsers, preventing buffer overflows (enforced by `MAX_FILE_CHARS` and `MAX_CSV_ROWS`). 
+- Defended: Integer parsing errors are handled, preventing invalid state crashes.
+- Not defended: The library assumes that the provided CSV content files (labels/judgments) come from trusted internal sources, as it reads the entire file content into memory. Memory exhaustion is mitigated by `Parsers.MAX_FILE_CHARS`.
+- Not defended: The library does not sanitize output formatting. Callers must handle potentially large report outputs if processing massive inputs.

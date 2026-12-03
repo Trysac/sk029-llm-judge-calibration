@@ -1,48 +1,34 @@
 # llm-judge-calibration
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk029-llm-judge-calibration/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk029-llm-judge-calibration/actions/workflows/ci.yml)
-
-Design LLM-as-judge rubrics and calibrate them against human labels: agreement (kappa), position and length bias checks, and guidance to revise criteria
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Design LLM-as-judge rubrics and calibrate them against human labels: agreement (kappa), position and length bias checks, and guidance to revise criteria.
 
 ## Install
 
-Maven coordinates `io.github.trysac:llm-judge-calibration`. Until it is published to Maven Central, build
-it from a release tag through JitPack (`https://jitpack.io`), then
-declare in `build.gradle.kts`:
+Build using the Gradle wrapper:
 
-```kotlin
-dependencies {
-    implementation("io.github.trysac:llm-judge-calibration:0.1.0")
-}
+```bash
+./gradlew build
 ```
-
-Requires Java 21 or newer. No dependencies outside the Kotlin standard library.
 
 ## Usage
 
+Programmatic Kotlin usage:
+
 ```kotlin
-import io.github.trysac.llm_judge_calibration.Text
+import io.github.trysac.llm_judge_calibration.Cli
 
-// normalize trims surrounding whitespace and lower-cases the text.
-val name = Text.normalize("  Hello World ") // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   ") // throws BlankInputException ("input is blank")
+val res = Cli.run(
+    listOf("agree", "--labels", "labels.csv", "--judgments", "judgments.csv", "--format", "json"),
+)
+println(res.stdout)
 ```
 
-## Documentation
+## Exit codes
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+| Code | Meaning |
+| --- | --- |
+| `0` | Calibrated: no error findings triggered. |
+| `1` | Not calibrated: one or more calibration rules (SK029-R01 .. SK029-R06) triggered. |
+| `2` | Usage error or invalid/malformed input file. |
 
-## License
-
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+For security details, see [docs/SECURITY.md](docs/SECURITY.md).
