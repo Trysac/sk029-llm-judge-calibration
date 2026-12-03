@@ -1,0 +1,16 @@
+# llm-judge-calibration
+
+> Design LLM-as-judge rubrics and calibrate them against human labels: agreement (kappa), position and length bias checks, and guidance to revise criteria Kotlin library `io.github.trysac:llm-judge-calibration`, package
+> `io.github.trysac.llm_judge_calibration`, MIT licensed, Kotlin 2 on Java >= 21, standard library only.
+
+## Docs
+
+- [README](README.md): problem, install, usage example
+- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
+- [Testing](docs/TESTING.md): how to run and extend the tests
+
+## Optional
+
+- [Stack](docs/STACK.md): tools used and discarded
+- [Changelog](CHANGELOG.md): release history
