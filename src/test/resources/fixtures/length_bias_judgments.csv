@@ -1,0 +1,6 @@
+id,criterion,score,order,length
+ex01,accuracy,1,ab,50
+ex02,accuracy,2,ab,150
+ex03,accuracy,3,ab,300
+ex04,accuracy,4,ab,600
+ex05,accuracy,5,ab,1200

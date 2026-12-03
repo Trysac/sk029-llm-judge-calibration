@@ -1,0 +1,13 @@
+id,criterion,score,order,length
+ex01,accuracy,1,ab,100
+ex02,accuracy,2,ab,100
+ex03,accuracy,3,ab,100
+ex04,accuracy,4,ab,100
+ex05,accuracy,1,ab,100
+ex06,accuracy,2,ab,100
+ex07,accuracy,3,ab,100
+ex08,accuracy,4,ab,100
+ex09,accuracy,1,ab,100
+ex10,accuracy,2,ab,100
+ex11,accuracy,3,ab,100
+ex12,accuracy,4,ab,100
