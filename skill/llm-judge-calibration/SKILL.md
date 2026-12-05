@@ -1,6 +1,8 @@
 ---
 name: llm-judge-calibration
 description: "Design LLM-as-judge rubrics and calibrate them against human labels: agreement (kappa), position and length bias checks, and guidance to revise criteria."
+metadata:
+  version: "1.0.0"
 ---
 
 # LLM Judge Calibration (Lite)
@@ -13,6 +15,14 @@ Use this skill when designing an LLM-as-judge rubric or verifying whether judge 
 - "Does my judge agree with human labels?"
 - "Check position or length bias in judge outputs"
 - "Compute Cohen's kappa between judge and human raters"
+
+## When NOT to use
+
+- No human labels yet: collect a labeled sample first; agreement cannot be computed without one.
+- Building the golden case set and regression comparison: use skill-evals.
+- Evaluating tool-call trajectories deterministically: use agent-trajectory-evals, which needs no judge.
+- Running the judge model: the skill computes agreement from exported labels and never calls a provider.
+- Choosing a model or cutting judge cost: use llm-finops.
 
 ## Agent workflow
 
